@@ -1,0 +1,200 @@
+:root {
+  /* Color Palette - Premium Yellow/Black/Beige */
+  --color-primary: #111111;
+  /* Deep Black */
+  --color-secondary: #333333;
+  /* Dark Grey */
+  --color-accent: #ffa500;
+  /* Vibrant Yellow */
+  --color-bg-light: #f3f1ee;
+  /* Premium Beige */
+  --color-white: #ffffff;
+  --color-text-main: #111111;
+  --color-text-muted: #666666;
+  --color-border: #dddddd;
+
+  /* Typography */
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --max-width: 1300px;
+  --header-height: 80px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-main);
+  line-height: 1.4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 900;
+  /* Ultra Bold */
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(3rem, 10vw, 8rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  position: relative;
+  display: inline-block;
+  margin-bottom: var(--spacing-lg);
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 8px;
+  background-color: var(--color-accent);
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+p {
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.1rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+section {
+  padding: var(--spacing-xl) 0;
+}
+
+.dark-section {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.dark-section h2,
+.dark-section h3,
+.dark-section h4 {
+  color: var(--color-white);
+}
+
+.section-title {
+  text-align: left;
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Utils */
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.bg-image-overlay {
+  position: relative;
+  background-image: url('file:///C:/Users/abhim/.gemini/antigravity/brain/2029840b-e01c-42bb-bdbb-3737d053fe6f/uploaded_image_1768639809638.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.bg-image-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(243, 241, 238, 0.9);
+  /* Beige overlay to make text readable */
+  z-index: 0;
+}
+
+.bg-image-overlay>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* Button styles following the reference */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 700;
+  display: inline-block;
+  transition: var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  section {
+    padding: var(--spacing-lg) 0;
+  }
+
+  h2::after {
+    height: 5px;
+    width: 40px;
+  }
+}
